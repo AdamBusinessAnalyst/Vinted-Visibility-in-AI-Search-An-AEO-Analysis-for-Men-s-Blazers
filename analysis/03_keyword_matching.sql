@@ -13,5 +13,7 @@ FROM Vinted_Listings v
 JOIN AI_Responses ar
     -- The AI description is usually a substring or variation of the title.
     -- Using wildcards (%) to find partial string matches.
-    ON v.title LIKE '%' || ar.item_description_shown || '%'
+    -- Restricting to Vinted mentions so eBay/Depop items with similar wording don't match.
+    ON ar.platform_mentioned = 'Vinted'
+   AND v.title LIKE '%' || ar.item_description_shown || '%'
 ORDER BY ar.rank_in_response ASC;
